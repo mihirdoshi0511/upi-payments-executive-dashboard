@@ -1,0 +1,18 @@
+let
+  Source = Excel.Workbook(File.Contents("C:\Users\abc\Documents\New Repo\New folder\UPI_Transactions_Q1_2026_clean_1.xlsx"), null, true),
+  Sheet = Source{[Item = "UPI Txn", Kind = "Sheet"]}[Data],
+  Headers = Table.PromoteHeaders(Sheet, [PromoteAllScalars = true]),
+  NoBlankRows = Table.SelectRows(Headers, each [Transaction ID] <> null and [Transaction ID] <> ""),
+  Types = Table.TransformColumnTypes(NoBlankRows, {{"Transaction ID", type text}, {"Month", type text}, {"Date", type date}, {"Time (IST)", type datetime}, {"Transaction Type", type text}, {"Amount (INR)", type number}, {"Status", type text}, {"Failure Reason", type text}, {"Response Code", type text}, {"Remitter Bank", type text}, {"Beneficiary Bank", type text}, {"State", type text}, {"City Tier", type text}, {"Merchant Category", type text}, {"Merchant Name", type text}, {"Device Type", type text}, {"App Version", type text}, {"Network Type", type text}, {"User ID", type text}, {"Age Group", type text}, {"Processing Time (ms)", Int64.Type}, {"Retry Count", Int64.Type}, {"Campaign Flag", Int64.Type}, {"Fraud Flag", Int64.Type}, {"txn_hour", Int64.Type}, {"day_name", type text}, {"month_no", Int64.Type}}, "en-US"),
+  ValidAmount = Table.SelectRows(Types, each [#"Amount (INR)"] > 0),
+  CleanText = Table.TransformColumns(ValidAmount, {
+      {"Status", each Text.Upper(Text.Trim(_)), type text},
+      {"Remitter Bank", Text.Trim, type text},
+      {"Beneficiary Bank", Text.Trim, type text},
+      {"State", each if _ = null or Text.Trim(_) = "" then "Unknown" else Text.Trim(_), type text}}),
+  Dropped = Table.RemoveColumns(CleanText, {"Is success", "peak_flag", "status_group"}),
+  IsSuccess = Table.AddColumn(Dropped, "Is success", each if [Status] = "SUCCESS" then 1 else 0, Int64.Type),
+  Peak = Table.AddColumn(IsSuccess, "peak_flag", each if List.Contains({12,13,19,20,21}, [txn_hour]) then "Peak" else "Off-peak", type text),
+  Grp = Table.AddColumn(Peak, "status_group", each if [Status] = "SUCCESS" then "Success" else if [Status] = "FAILED" then "Failed" else "Exception", type text)
+in
+  Grp
