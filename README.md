@@ -71,7 +71,7 @@ upi-payments-dashboard/
   dashboard/  UPI_Dashboard_CEO.pbix
   data/       UPI_Transactions_Q1_2026_clean_1.xlsx
   scripts/    PowerQuery_fix.txt
-  scripts/    UPI_CEO_v2_DAX.docx
+  scripts/    UPI_v2_DAX.docx
   images/     six page screenshots
 ```
 
