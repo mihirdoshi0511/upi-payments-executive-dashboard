@@ -26,7 +26,7 @@ March against February: transactions up 18.9% and payment value up 18.3%.
 
 | Page | What it answers |
 |---|---|
-| CEO Cockpit | Is payment health on track? |
+| Dashboard | Is payment health on track? |
 | Growth and Customers | Where do volume and value come from? |
 | Peak Load and Reliability | When is the platform under stress? |
 | Failures, Banks and Risk | What should be fixed first? |
@@ -68,7 +68,7 @@ Power BI Desktop, DAX, Power Query (M), Excel, data cleaning, KPI design, dashbo
 ```
 upi-payments-dashboard/
   README.md
-  dashboard/  UPI_Dashboard_CEO.pbix
+  dashboard/  UPI_Dashboard_v2.pbix
   data/       UPI_Transactions_Q1_2026_clean_1.xlsx
   scripts/    PowerQuery_fix.txt
   scripts/    UPI_v2_DAX.docx
